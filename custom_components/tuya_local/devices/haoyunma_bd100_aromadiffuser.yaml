@@ -7,8 +7,40 @@ products:
     manufacturer: Arozen
     model: Eon Pro
 entities:
+  - entity: switch
+    name: Aroma diffuser
+    icon: "mdi:scent"
+    dps:
+      - id: 2
+        type: boolean
+        name: switch
+        mapping:
+          - dps_val: false
+            icon: "mdi:scent-off"
+            icon_priority: 1
+  - entity: select
+    name: Misting mode
+    icon: "mdi:spray"
+    dps:
+      - id: 3
+        type: string
+        name: option
+        mapping:
+          - dps_val: L1
+            value: Every 1 minute
+          - dps_val: L2
+            value: Every 3 minutes
+          - dps_val: L3
+            value: Every 5 minutes
+          - dps_val: L4
+            value: Every 10 minutes
+          - dps_val: L5
+            value: Every 20 minutes
+          - dps_val: L6
+            value: Every 40 minutes
   - entity: fan
     translation_key: aroma_diffuser
+    deprecated: switch_aroma_diffuser, select_misting_mode  # 2026-12-26
     dps:
       - id: 2
         type: boolean
